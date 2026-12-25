@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://battlelabs.co/sitemap.xml
+Sitemap: https://www.battlelabs.co/sitemap.xml

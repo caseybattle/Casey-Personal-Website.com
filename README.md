@@ -1,20 +1,12 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# battlelabs.co
 
-# Run and deploy your AI Studio app
+The live site. Everything in `public/` is served as is. There is no build step.
 
-This contains everything you need to run your app locally.
+**Do not move or delete these two files. Live apps depend on them.**
 
-View your app in AI Studio: https://ai.studio/apps/drive/1fE41Yj0UFVVk8Qnvc7FE7D8rGMvholQ1
+- `public/wordpop/privacy.html`: the privacy policy linked from Word Pop's Google Play listing.
+- `public/app-ads.txt`: authorizes AdMob ads in the apps.
 
-## Run Locally
+`api/seat.js` takes a class seat request from the form and files it in Casey's Google Form, "New Project Inquiry". The page only says it was sent when Google confirms it.
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The previous web design site is on the branch `old-site-before-dec-2026`.
