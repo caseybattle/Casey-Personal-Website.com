@@ -50,6 +50,7 @@ export default {
     if (p === '/blog' || p.startsWith('/blog/')) return Response.redirect(url.origin + '/', 302);
     const get = f => env.ASSETS.fetch(new Request(url.origin + f, req));
     if (p === '/') return get('/index.html');
+    if (p === '/robots' || p === '/robots/') return get('/robots/index.html');
     const r = await get('/404.html');
     return new Response(r.body, { status: 404, headers: r.headers });
   },
