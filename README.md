@@ -2,6 +2,13 @@
 
 The live site. Everything in `public/` is served as is. There is no build step.
 
+**Live since December 25, 2026: Cloudflare, from the `cloudflare` branch.** A push to that branch updates https://www.battlelabs.co in a minute or two. The `main` branch still updates the Vercel copy, which is only the backup. Put page changes on both, and keep `src/worker.js` and `wrangler.jsonc` on `cloudflare` only.
+
+- Cloudflare project: `battlelabs`, test address https://battlelabs.casbattle19.workers.dev
+- Two routes on that project (`www.battlelabs.co/*` and `battlelabs.co/*`) connect the domain. They are set in the Cloudflare dashboard, not in this repo.
+- The domain is registered at GoDaddy. Its DNS is managed in Cloudflare.
+- A new folder page (like `/robots`) needs a line in `src/worker.js`.
+
 **Do not move or delete these two files. Live apps depend on them.**
 
 - `public/wordpop/privacy.html`: the privacy policy linked from Word Pop's Google Play listing.
