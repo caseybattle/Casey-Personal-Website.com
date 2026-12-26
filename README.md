@@ -7,7 +7,9 @@ The live site. Everything in `public/` is served as is. There is no build step.
 - Cloudflare project: `battlelabs`, test address https://battlelabs.casbattle19.workers.dev
 - Two routes on that project (`www.battlelabs.co/*` and `battlelabs.co/*`) connect the domain. They are set in the Cloudflare dashboard, not in this repo.
 - The domain is registered at GoDaddy. Its DNS is managed in Cloudflare.
-- A new folder page (like `/robots`) needs a line in `src/worker.js`.
+- A new folder page (like `/about`) needs adding to `PAGES` in `src/worker.js` and to `public/sitemap.xml`.
+- `/robots` and `/prompts` redirect to `/claude-animation-prompts`. Its pictures and clips are still in `img/robots` and `video/robots`.
+- When the class date changes, update `public/index.html`, `public/live-ai-class/index.html` and `src/worker.js`, plus `api/seat.js` on `main`.
 
 **Do not move or delete these two files. Live apps depend on them.**
 

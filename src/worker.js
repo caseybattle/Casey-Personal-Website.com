@@ -1,6 +1,7 @@
 // Serves battlelabs.co on Cloudflare: the files in public/, the class sign-up form, and a few old addresses.
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeHwsvqqQefhJRIaQpg9qwYXcVyx0D-Q7corOBHH12bDbzEtw/formResponse';
 const CLASS = 'Class seat request: Sat, January 9, 11 AM to 1 PM Eastern, $49';
+const PAGES = ['/live-ai-class', '/claude-animation-prompts', '/about'];
 const clean = (v, n) => String(v ?? '').replace(/\u0000/g, '').trim().slice(0, n);
 const json = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...h } });
 
@@ -44,14 +45,16 @@ async function video(req, env) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), p = url.pathname;
-    if (url.hostname === 'battlelabs.co') { url.hostname = 'www.battlelabs.co'; return Response.redirect(url.href, 308); }
+    if (url.hostname === 'battlelabs.co') { url.protocol = 'https:'; url.hostname = 'www.battlelabs.co'; return Response.redirect(url.href, 308); }
+    if (url.hostname === 'www.battlelabs.co' && url.protocol === 'http:') { url.protocol = 'https:'; return Response.redirect(url.href, 308); }
     if (p === '/api/seat') return seat(req, env);
     if (p.startsWith('/video/')) return video(req, env);
-    if (p === '/blog' || p.startsWith('/blog/')) return Response.redirect(url.origin + '/', 302);
     const get = f => env.ASSETS.fetch(new Request(url.origin + f, req));
     if (p === '/') return get('/index.html');
-    if (p === '/prompts' || p === '/prompts/') return Response.redirect(url.origin + '/robots', 302);
-    if (p === '/robots' || p === '/robots/') return get('/robots/index.html');
+    const page = p.replace(/\/$/, '');
+    // The prompts page used to be at /robots, and links on Facebook still point there.
+    if (page === '/robots' || page === '/prompts') return Response.redirect(url.origin + '/claude-animation-prompts' + url.search, 301);
+    if (PAGES.includes(page)) return get(page + '/index.html');
     const r = await get('/404.html');
     return new Response(r.body, { status: 404, headers: r.headers });
   },
