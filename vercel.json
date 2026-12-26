@@ -12,7 +12,7 @@
     ] }
   ],
   "redirects": [
-    { "source": "/blog", "destination": "/", "permanent": false },
-    { "source": "/blog/:path*", "destination": "/", "permanent": false }
+    { "source": "/robots", "destination": "/claude-animation-prompts", "permanent": true },
+    { "source": "/prompts", "destination": "/claude-animation-prompts", "permanent": true }
   ]
 }
