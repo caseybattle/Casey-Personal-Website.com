@@ -1,7 +1,7 @@
 // Serves battlelabs.co on Cloudflare: the files in public/, the class sign-up form, and a few old addresses.
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeHwsvqqQefhJRIaQpg9qwYXcVyx0D-Q7corOBHH12bDbzEtw/formResponse';
 const CLASS = 'Class seat request: Sat, January 9, 11 AM to 1 PM Eastern, $49';
-const PAGES = ['/live-ai-class', '/claude-animation-prompts', '/about'];
+const PAGES = ['/live-ai-class', '/claude-animation-prompts', '/about', '/videos'];
 const clean = (v, n) => String(v ?? '').replace(/\u0000/g, '').trim().slice(0, n);
 const json = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...h } });
 
